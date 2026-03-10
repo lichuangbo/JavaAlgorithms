@@ -114,6 +114,8 @@
 
 * [3446. 按对角线进行矩阵排序](src/top/xiaotian/algorithms/array/SortMatrixByDiagonals.java)
 
+* [56. 合并区间](src/top/xiaotian/algorithms/array/MergeIntervals.java)
+
 
 #### 链表
 * [206. 反转链表](src/top/xiaotian/algorithms/linkedList/ReverseList.java)
