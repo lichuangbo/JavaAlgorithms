@@ -15,35 +15,49 @@ package top.xiaotian.algorithms.dp.path;
  * @created 2021/2/6
  */
 public class MinPathSum {
-
-  public int minPathSum(int[][] grid) {
     /**
-     * 1 3 1
-     * 1 5 1
-     * 4 2 1
-     *
-     * 1 4 5
-     * 2 7 6
-     * 6 8 7
+     * 时间 O(m*n)
+     * 空间 O(m*n)
      */
-    int m = grid.length;
-    int n = grid[0].length;
-    int[][] dp = new int[m][n];
-    // 初始化: 第一行只能从它左侧过来，第一列只能从它正上方过来
-    dp[0][0] = grid[0][0];
-    for (int i = 1; i < m; i++) {
-      dp[i][0] = dp[i - 1][0] + grid[i][0];
+    public int minPathSum(int[][] grid) {
+        int m = grid.length, n = grid[0].length;
+        int[][] dp = new int[m][n];
+        dp[0][0] = grid[0][0];
+        for (int i = 1; i < m; i++) {
+            dp[i][0] = dp[i - 1][0] + grid[i][0];
+        }
+        for (int j = 1; j < n; j++) {
+            dp[0][j] = dp[0][j - 1] + grid[0][j];
+        }
+        for (int i = 1; i < m; i++) {
+            for (int j = 1; j < n; j++) {
+                dp[i][j] = Math.min(dp[i - 1][j], dp[i][j - 1]) + grid[i][j];
+            }
+        }
+        return dp[m - 1][n - 1];
     }
-    for (int j = 1; j < n; j++) {
-      dp[0][j] = dp[0][j - 1] + grid[0][j];
+
+    /**
+     * 时间 O(m*n)
+     * 空间 O(n)
+     */
+    public int minPathSum2(int[][] grid) {
+        int m = grid.length, n = grid[0].length;
+        int[] dp = new int[n];
+        // 初始化首行
+        dp[0] = grid[0][0];
+        for (int j = 1; j < n; j++) {
+            dp[j] = dp[j - 1] + grid[0][j];
+        }
+        for (int i = 1; i < m; i++) {
+            // 每行的第一列：只能从上方来
+            dp[0] = dp[0] + grid[i][0];
+            // 更新该行其余列
+            for (int j = 1; j < n; j++) {
+                dp[j] = Math.min(dp[j], dp[j - 1]) + grid[i][j];
+            }
+        }
+        return dp[n - 1];
     }
-    // dp推演
-    for (int i = 1; i < m; i++) {
-      for (int j = 1; j < n; j++) {
-        dp[i][j] = Math.min(dp[i - 1][j], dp[i][j - 1]) + grid[i][j];
-      }
-    }
-    return dp[m - 1][n - 1];
-  }
 
 }

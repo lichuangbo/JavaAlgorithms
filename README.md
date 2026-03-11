@@ -232,7 +232,11 @@
 * [221. 最大正方形](src/top/xiaotian/algorithms/dp/MaximalSquare.java)
 
 ##### 路径问题
-* [62. 不同路径/63. 不同路径 II](src/top/xiaotian/algorithms/dp/path/UniquePaths.java)
+* [62. 不同路径](src/top/xiaotian/algorithms/dp/path/UniquePathI.java)
+
+* [63. 不同路径 II](src/top/xiaotian/algorithms/dp/path/UniquePathII.java)
+
+* [64. 最小路径和](src/top/xiaotian/algorithms/dp/path/MinPathSum.java)
 
 ##### 分割问题
 * [343. 整数拆分](src/top/xiaotian/algorithms/dp/split/IntegerBreak.java)
