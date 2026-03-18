@@ -154,6 +154,10 @@
 
 
 #### 树
+* [94. 二叉树的中序遍历](src/top/xiaotian/algorithms/tree/InorderTraversal.java)
+
+* [102. 二叉树的层序遍历](src/top/xiaotian/algorithms/tree/LevelOrderTraversal.java)
+
 * [199. 二叉树的右视图](src/top/xiaotian/algorithms/tree/RightSideView.java)
 
 * [637. 二叉树的层平均值](src/top/xiaotian/algorithms/tree/AverageOfLevels.java)
@@ -175,8 +179,6 @@
 * [297. 二叉树的序列化与反序列化](src/top/xiaotian/algorithms/tree/SerialDeserialBinaryTree.java)
 
 * [543. 二叉树的直径](src/top/xiaotian/algorithms/tree/DiameterOfBinaryTree.java)
-
-* [617. 合并二叉树](src/top/xiaotian/algorithms/tree/MergeTrees.java)
 
 * [116. 填充每个节点的下一个右侧节点指针/117. 填充每个节点的下一个右侧节点指针 II](src/top/xiaotian/algorithms/tree/Connect.java)
 
@@ -204,6 +206,9 @@
 
 * [654. 最大二叉树](src/top/xiaotian/algorithms/tree/MaximumBinaryTree.java)
 
+* [114. 二叉树展开为链表](src/top/xiaotian/algorithms/tree/Flatten.java)
+
+#### 二叉搜索树
 * [98. 验证二叉搜索树](src/top/xiaotian/algorithms/tree/binary_search_tree/ValidBST.java)
 
 * [501. 二叉搜索树中的众数](src/top/xiaotian/algorithms/tree/binary_search_tree/FindMode.java)
@@ -448,6 +453,8 @@
 
 #### 排序算法
 * [215. 数组中的第K个最大元素](src/top/xiaotian/algorithms/sort/practice/FindNth.java)
+
+* [75. 颜色分类](src/top/xiaotian/algorithms/sort/practice/SortColors.java)
 
 
 #### DFS深度优先遍历
