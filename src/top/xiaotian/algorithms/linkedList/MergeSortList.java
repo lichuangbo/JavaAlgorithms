@@ -20,57 +20,48 @@ import top.xiaotian.util.ListNode;
  */
 public class MergeSortList {
 
-  /**
-   * 时间：k=min(l1, l2), 两个链表各走k步，总共2k，O(2k)
-   * 空间：一个辅助节点，O(1)
-   */
-  public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-    if (list1 == null) {
-      return list2;
-    }
-    if (list2 == null) {
-      return list1;
-    }
-
-    ListNode curr1 = list1;
-    ListNode curr2 = list2;
-    ListNode dummyHead = new ListNode(-101);
-    ListNode curr = dummyHead;
-    while (curr1 != null && curr2 != null) {
-      if (curr1.val <= curr2.val) {
-        curr.next = curr1;
-        curr1 = curr1.next;
-        curr = curr.next;
-      } else {
-        curr.next = curr2;
-        curr2 = curr2.next;
-        curr = curr.next;
-      }
-    }
-    if (curr1 != null) {
-      curr.next = curr1;
-    }
-    if (curr2 != null) {
-      curr.next = curr2;
-    }
-    return dummyHead.next;
-  }
-
-  // 递归
-  private ListNode mergeTwoLists2(ListNode l1, ListNode l2) {
-    if (l1 == null) {
-      return l2;
-    }
-    if (l2 == null) {
-      return l1;
+    /**
+     * 时间：k=min(l1, l2), 两个链表各走k步，总共2k，O(2k)
+     * 空间：一个辅助节点，O(1)
+     */
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummyHead = new ListNode(-1);
+        ListNode p = list1, q = list2, curr = dummyHead;
+        while (p != null && q != null) {
+            if (p.val <= q.val) {
+                curr.next = p;
+                curr = curr.next;
+                p = p.next;
+            } else {
+                curr.next = q;
+                curr = curr.next;
+                q = q.next;
+            }
+        }
+        if (p != null) {
+            curr.next = p;
+        }
+        if (q != null) {
+            curr.next = q;
+        }
+        return dummyHead.next;
     }
 
-    if (l1.val < l2.val) {
-      l1.next = mergeTwoLists2(l1.next, l2);
-      return l1;
-    } else {
-      l2.next = mergeTwoLists2(l1, l2.next);
-      return l2;
+    // 递归
+    private ListNode mergeTwoLists2(ListNode l1, ListNode l2) {
+        if (l1 == null) {
+            return l2;
+        }
+        if (l2 == null) {
+            return l1;
+        }
+
+        if (l1.val < l2.val) {
+            l1.next = mergeTwoLists2(l1.next, l2);
+            return l1;
+        } else {
+            l2.next = mergeTwoLists2(l1, l2.next);
+            return l2;
+        }
     }
-  }
 }

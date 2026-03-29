@@ -38,6 +38,25 @@ import top.xiaotian.util.ListNode;
  * @created 2020/12/6
  */
 public class RemoveNthFromEnd {
+
+    public ListNode removeNthFromEnd0(ListNode head, int n) {
+        ListNode curr = head;
+        int len = 0;
+        while (curr != null) {
+            curr = curr.next;
+            len++;
+        }
+
+        ListNode dummyHead = new ListNode(-1);
+        dummyHead.next = head;
+        curr = dummyHead;
+        for (int i = 0; i < len - n; i++) {
+            curr = curr.next;
+        }
+        curr.next = curr.next.next;
+        return dummyHead.next;
+    }
+
     /**
      * 时间：fast走k步,slow走(k-n)步,时间复杂度为O(2k-n),其中k为链表长度
      * 空间：O(1)

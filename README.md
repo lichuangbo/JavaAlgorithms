@@ -124,7 +124,9 @@
 
 * [25. K 个一组翻转链表](src/top/xiaotian/algorithms/linkedList/ReverseKGroup.java)
 
-* [19. 删除链表的倒数第 N 个结点](src/top/xiaotian/algorithms/linkedList/RemoveNthFromEnd.java)
+* [2. 两数相加](src/top/xiaotian/algorithms/linkedList/AddTwoNumbers.java)
+
+* [21. 合并两个有序链表](src/top/xiaotian/algorithms/linkedList/MergeSortList.java)
 
 
 #### 栈
@@ -273,6 +275,8 @@
 
 * [516. 最长回文子序列](src/top/xiaotian/algorithms/dp/interval/LongestPalindromicSubsequence.java)
 
+* [5. 最长回文子串](src/top/xiaotian/algorithms/dp/interval/LongestPalindrome.java)
+
 ##### 打家劫舍问题
 * [198. 打家劫舍](src/top/xiaotian/algorithms/dp/house_robber/HouseRobber.java)
 
@@ -375,6 +379,8 @@
 * [15. 三数之和](src/top/xiaotian/algorithms/twoPointer/collisionPointer/ThreeSum.java)
 
 * [18. 四数之和](src/top/xiaotian/algorithms/twoPointer/collisionPointer/FourSum.java)
+
+* [11. 盛最多水的容器](src/top/xiaotian/algorithms/twoPointer/collisionPointer/MaxArea.java)
 
 ##### 快慢指针
 * [234. 回文链表](src/top/xiaotian/algorithms/twoPointer/fastSlowPointer/Palindrome4LinkedNode.java)
