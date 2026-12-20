@@ -32,36 +32,8 @@ package top.xiaotian.algorithms.binarySearch;
  * -109 <= target <= 109
  */
 public class FindFirstAndLastPositionOfElementInSortedArray {
-    public int[] searchRange(int[] nums, int target) {
-        int l = 0;
-        int r = nums.length - 1;// [l, r]
-        while (l <= r) {
-            int mid = (l + r) / 2;
-            if (nums[mid] < target) {// [mid+1, r]
-                l = mid + 1;
-            } else if (nums[mid] > target) {// [l, mid-1]
-                r = mid - 1;
-            } else {
-                if (mid == 0 || nums[mid - 1] != target) {
-                    // 找到第一个后，线性向后遍历找最后一个
-                    int index = mid;
-                    for (int i = mid; i <= nums.length - 1; i++) {
-                        if (nums[i] != target) {
-                            break;
-                        } else {
-                            index = i;
-                        }
-                    }
-                    return new int[]{mid, index};
-                } else {
-                    r = mid - 1;
-                }
-            }
-        }
-        return new int[]{-1, -1};
-    }
 
-    public int[] searchRange2(int[] nums, int target) {
+    public int[] searchRange(int[] nums, int target) {
         return new int[]{getFirst(nums, target), getLast(nums, target)};
     }
 

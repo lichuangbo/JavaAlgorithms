@@ -59,20 +59,4 @@ public class SearchInsert {
          */
         return l;
     }
-
-    public int searchInsert2(int[] nums, int target) {
-        int l = 0;
-        int r = nums.length;// [l...r)
-        while (l < r) {
-            int mid = (l + r) / 2;
-            if (nums[mid] == target) {
-                return mid;
-            } else if (nums[mid] < target) {// [mid+1...r)
-                l = mid + 1;
-            } else {// [l...mid)
-                r = mid;
-            }
-        }
-        return l;
-    }
 }
