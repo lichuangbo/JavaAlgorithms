@@ -1,8 +1,5 @@
 package top.xiaotian.algorithms.twoPointer.slidingWindow;
 
-import java.util.HashMap;
-import java.util.Map;
-
 /**
  * 76. 最小覆盖子串
  * 给你一个字符串 s 、一个字符串 t 。返回 s 中涵盖 t 所有字符的最小子串。如果 s 中不存在涵盖 t 所有字符的子串，则返回空字符串 "" 。
@@ -46,63 +43,95 @@ import java.util.Map;
 public class MinimumWindowSubstring {
     /**
      * 滑动窗口
+     * ABC
+     *  need arr=(A,1) (B,1) (C,1) needCount=3
+     * ADOBECODEBANC
+     * A
+     *  window arr=(A,1) validCount=1
+     * D
+     *  window arr=(A,1) validCount=1
+     * O
+     *  window arr=(A,1) validCount=1
+     * B
+     *  window arr=(A,1) (B,1) validCount=2
+     * E
+     *  window arr=(A,1) (B,1) validCount=2
+     * C
+     *  window arr=(A,1) (B,1) (C,1) validCount=3
+     *  窗口缩小 left=0 right=6     start=0 minLen=6
+     *  window arr=(B,1) (C,1) validCount=2   跑到这里，跳出内层循环，拿到了第一个最短覆盖子串，长度为6
+     * O
+     *  window arr=(B,1) (C,1) validCount=2
+     * D
+     *  window arr=(B,1) (C,1) validCount=2
+     * E
+     *  window arr=(B,1) (C,1) validCount=2
+     * B
+     *  window arr=(B,2) (C,1) validCount=2
+     * A
+     *  window arr=(B,2) (C,1) (A,1) validCount=3
+     *  窗口缩小，移除DOBEC,left=4,right=11
+     *  window arr=(B,1) (A,1) validCount=2 跑到这里，跳出内层循环，拿到了第一个最短覆盖子串，长度为6
+     * N
+     *  window arr=(B,1) (A,1) validCount=2
+     * C
+     *  window arr=(B,1) (A,1) (C,1) validCount=3
+     *  窗口缩小，移除ODEB,left=9,right=13     start=9，minLen=4
      * 时间 O(n)
      * 空间 O(k) k为t字符串中不同字符的数量
-     * <p>
-     * 解析：
-     * 1. 题目中 “对于 t 中重复字符，我们寻找的子字符串中该字符数量必须不少于 t 中该字符数量”的说明，表示需要统计t字符串中字符出现频率
-     * 2. 连续子串问题，可以考虑滑动窗口思路
      */
     public String minWindow(String s, String t) {
-        // 统计t字符串中字符出现的频次
-        Map<Character, Integer> freqMap = new HashMap<>();
+        // 将 t 中字符的需求量存入 need 数组
+        int[] need = new int[128];
         for (char c : t.toCharArray()) {
-            freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
+            need[c]++;
+        }
+        // need 中不同字符的数量（用于 validCount 判断）
+        int needCount = 0;
+        for (int count : need) {
+            if (count > 0) needCount++;
         }
 
-        char[] sArr = s.toCharArray();
-        // 窗口，key是字符，value是字符出现的频次
-        Map<Character, Integer> window = new HashMap<>();
-        int left = 0, right = 0;
-        // s子字符串在t字符串中频次相同的字符个数
-        int sameFreqCh = 0;
-        // s子字符串已覆盖t时，s子字符串的开始下标
-        int start = 0;
-        // s子字符串已覆盖t时，最短的子字符串长度
-        int minLen = Integer.MAX_VALUE;
-        while (right < sArr.length) {
-            char rightCh = sArr[right];
-            // 扩展右边界
-            if (freqMap.containsKey(rightCh)) {// 如果t字符串中不包含扩展的边界字符，不纳入窗口，减少无用循环
-                window.put(rightCh, window.getOrDefault(rightCh, 0) + 1);
-                if (window.get(rightCh).equals(freqMap.get(rightCh))) {
-                    sameFreqCh++;
+        int[] window = new int[128];      // 记录窗口内字符出现次数
+        int left = 0, right = 0;           // 窗口 [left, right)
+        int validCount = 0;                     // 已满足需求的字符种类数
+        int start = 0, minLen = Integer.MAX_VALUE; // 记录结果
+
+        while (right < s.length()) {
+            // c 是准备移入窗口的字符
+            char c = s.charAt(right);
+            right++; // 扩大窗口
+
+            // 如果 c 是需要的字符，更新 window 和 validCount
+            if (need[c] > 0) {
+                window[c]++;
+                if (window[c] == need[c]) {
+                    validCount++;
                 }
             }
 
-            // 收缩左边界
-            while (sameFreqCh == freqMap.size()) {
-                if (right - left + 1 < minLen) {
-                    minLen = right - left + 1;
+            // 当窗口已经包含所有所需字符，尝试收缩左边界
+            while (validCount == needCount) {
+                // 更新最小子串
+                if (right - left < minLen) {
                     start = left;
+                    minLen = right - left;
                 }
-                char leftCh = sArr[left];
-                if (freqMap.containsKey(leftCh)) {// 如果t字符串中不包含收缩的边界字符，跳过
-                    if (window.get(leftCh).equals(freqMap.get(leftCh))) {
-                        sameFreqCh--;
-                    }
-                    window.put(leftCh, window.get(leftCh) - 1);
-                }
-                left++;
-            }
-            right++;
-        }
-        return minLen == Integer.MAX_VALUE ? "" : s.substring(start, start + minLen);
-    }
 
-    public static void main(String[] args) {
-        MinimumWindowSubstring minimumWindowSubstring = new MinimumWindowSubstring();
-        String s = minimumWindowSubstring.minWindow("ADOBECODEBANC", "ABC");
-        System.out.println(s);
+                // d 是将移出窗口的字符
+                char d = s.charAt(left);
+                left++; // 收缩窗口
+
+                // 如果d是需要的字符，处理validCount和window；不是的话，说明移除这个字符并不影响找到最小覆盖子串
+                if (need[d] > 0) {
+                    if (window[d] == need[d]) {
+                        validCount--; // 移出后，该字符不再满足需求
+                    }
+                    window[d]--;
+                }
+            }
+        }
+
+        return minLen == Integer.MAX_VALUE ? "" : s.substring(start, start + minLen);
     }
 }

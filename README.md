@@ -141,6 +141,8 @@
 ##### 单调栈
 * [739. 每日温度](src/top/xiaotian/algorithms/stack/monotone_stack/DailyTemperatures.java)
 
+* [84. 柱状图中最大的矩形](src/top/xiaotian/algorithms/stack/monotone_stack/LargestRectangleInHistogram.java)
+
 
 #### 队列
 
@@ -359,6 +361,8 @@
 #### 双指针
 * [844. 比较含退格的字符串](src/top/xiaotian/algorithms/twoPointer/BackspaceCompare.java)
 
+* [581. 最短无序连续子数组](src/top/xiaotian/algorithms/twoPointer/UnsortedSubarray.java)
+
 
 ##### 对撞指针
 * [344. 反转字符串](src/top/xiaotian/algorithms/twoPointer/collisionPointer/ReverseString.java)
@@ -366,8 +370,6 @@
 * [541. 反转字符串 II](src/top/xiaotian/algorithms/twoPointer/collisionPointer/ReverseStr.java)
 
 * [151. 反转字符串中的单词](src/top/xiaotian/algorithms/twoPointer/collisionPointer/ReverseWords.java)
-
-* [581. 最短无序连续子数组](src/top/xiaotian/algorithms/twoPointer/collisionPointer/UnsortedSubarray.java)
 
 * [977. 有序数组的平方](src/top/xiaotian/algorithms/twoPointer/collisionPointer/SortedSquares.java)
 

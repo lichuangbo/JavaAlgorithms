@@ -37,25 +37,39 @@ package top.xiaotian.algorithms.dp.edit_distance;
  * word1 和 word2 由小写英文字母组成
  */
 public class EditDistance {
+    /**
+     * 时间 O(m*n)
+     * 空间 O(m*n)
+     */
     public int minDistance(String word1, String word2) {
+        /**
+         * word1 horse
+         *           i
+         * word2 ros
+         *         j
+         * i j指向的坐标相同，跳过
+         * i j指向的坐标不同，有三种选择，删除i（i左移一位 j不变），替换i（i j左移一位），插入（i不变，j左移一位）
+         */
         char[] chars1 = word1.toCharArray(), chars2 = word2.toCharArray();
         int len1 = chars1.length, len2 = chars2.length;
-        // dp[i][j]表示以chars1[i-1]结尾，chars2[j-1]结尾的两个字符串，要达到相等chars1需要的最少操作数
+        // dp[i][j]表示word1的前i个字符组成的子串与word2的前j个字符组成的子串，要达到相等需要的最少操作数
+        // 多开一维空间的必要性：需要考虑空字符串的情况，这样dp[0][j]和dp[i][0]就是边界
         int[][] dp = new int[len1 + 1][len2 + 1];
-        // 初始化：chars1是空串，只能不断插入; chars2是空串，只能不断删除
-        for (int i = 1; i <= len1; i++) {
+        // 初始化：dp[i][0]表示的是：word1的前i个字符组成的字符串与空字符串的编辑距离
+        for (int i = 0; i <= len1; i++) {
             dp[i][0] = i;
         }
-        for (int j = 1; j <= len2; j++) {
+        // 初始化：i=0，word1是空字符串，word1只能新增所有字符
+        for (int j = 0; j <= len2; j++) {
             dp[0][j] = j;
         }
         for (int i = 1; i <= len1; i++) {
             for (int j = 1; j <= len2; j++) {
-                if (chars1[i - 1] == chars2[j - 1]) {// 相等直接取子串，因为charts1并没有任何编辑操作
+                if (chars1[i - 1] == chars2[j - 1]) {
                     dp[i][j] = dp[i - 1][j - 1];
-                } else {// chars1: 插入一个字符   删除一个字符   替换一个字符
-                    // 插入字符如何理解？  rs ros，此时chars1要插入一个o，这时候chars1其实没有变，chars2因为补充的o，需要向前移动
-                    dp[i][j] = Math.min(dp[i][j - 1], Math.min(dp[i - 1][j], dp[i - 1][j - 1])) + 1;
+                } else {
+                    // 结果来自于左 左上 上三个方向，需要初始化最左和最上
+                    dp[i][j] = Math.min(dp[i - 1][j], Math.min(dp[i - 1][j - 1], dp[i][j - 1])) + 1;
                 }
             }
         }
