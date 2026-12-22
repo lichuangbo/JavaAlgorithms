@@ -468,7 +468,13 @@
 * [287. 寻找重复数](src/top/xiaotian/algorithms/binarySearch/FindDuplicate.java)
 
 #### 旋转排序数组
-* [33. 搜索旋转排序数组](src/top/xiaotian/algorithms/binarySearch/rotatedSortedArray/RotatedSortedArrayI.java)
+* [33. 搜索旋转排序数组](src/top/xiaotian/algorithms/binarySearch/rotated_sorted_array/RotatedSortedArray.java)
+
+* [81. 搜索旋转排序数组 II](src/top/xiaotian/algorithms/binarySearch/rotated_sorted_array/RotatedSortedArrayII.java)
+
+* [153. 寻找旋转排序数组中的最小值](src/top/xiaotian/algorithms/binarySearch/rotated_sorted_array/FindMin.java)
+
+* [154. 寻找旋转排序数组中的最小值 II](src/top/xiaotian/algorithms/binarySearch/rotated_sorted_array/FindMinII.java)
 
 #### 二分法在非数组中的变种
 * [69. x 的平方根](src/top/xiaotian/algorithms/binarySearch/MySqrt.java)
