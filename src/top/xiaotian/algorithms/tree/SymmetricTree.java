@@ -27,8 +27,13 @@ import java.util.LinkedList;
  * <p>
  * 树中节点数目在范围 [1, 1000] 内
  * -100 <= Node.val <= 100
+ * 进阶：你可以运用递归和迭代两种方法解决这个问题吗？
  */
 public class SymmetricTree {
+    /**
+     * 时间 O(n)
+     * 空间 O(n)
+     */
     public boolean isSymmetric(TreeNode root) {
         if (root == null) return true;
 
@@ -46,10 +51,17 @@ public class SymmetricTree {
 //        }
 
         // p != null && q != null时，需要比较他们的子树是否满足对称以及节点值是否一样
-        return help(p.left, q.right) && help(p.right, q.left) && p.val == q.val;
+        if (p.val != q.val) {
+            return false;
+        }
+        return help(p.left, q.right) && help(p.right, q.left);
     }
 
-    // BFS
+    /**
+     * BFS
+     * 时间 O(n)
+     * 空间 O(n)
+     */
     public boolean isSymmetric2(TreeNode root) {
         if (root == null) return true;
 
@@ -61,6 +73,7 @@ public class SymmetricTree {
             TreeNode p = queue.pollFirst();
             TreeNode q = queue.pollFirst();
 
+            // 当前这两个位置都为空，它们是对称的，但队列中可能还有尚未处理的其他节点对需要继续检查
             if (p == null && q == null) continue;
             if (p == null || q == null) return false;
             if (p.val != q.val) return false;

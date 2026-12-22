@@ -56,15 +56,14 @@ public class ValidParentheses {
         char[] chars = s.toCharArray();
         Stack<Character> stack = new Stack<>();
         for (char ch : chars) {
-            if (ch == '(' || ch == '[' || ch == '{') {
+            if (ch == '[' || ch == '(' || ch == '{') {
                 stack.push(ch);
-            } else if (stack.isEmpty()) {
-                return false;
             } else {
-                char peek = stack.peek();
-                if ((peek == '(' && ch == ')') || (peek == '[' && ch == ']') || (peek == '{' && ch == '}')) {
-                    stack.pop();
-                } else {
+                if (stack.isEmpty()) {
+                    return false;
+                }
+                Character tmp = stack.pop();
+                if ((ch == ']' && tmp != '[') || (ch == '}' && tmp != '{') || (ch == ')' && tmp != '(')) {
                     return false;
                 }
             }

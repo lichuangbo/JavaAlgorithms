@@ -2,6 +2,8 @@ package top.xiaotian.algorithms.tree.binary_search_tree;
 
 import top.xiaotian.util.TreeNode;
 
+import java.util.Stack;
+
 /**
  * 98. 验证二叉搜索树
  * 给你一个二叉树的根节点 root ，判断其是否是一个有效的二叉搜索树。
@@ -51,10 +53,7 @@ public class ValidBST {
             return false;
         }
         prev = root;
-        if (!isValidBST(root.right)) {
-            return false;
-        }
-        return true;
+        return isValidBST(root.right);
     }
 
     public boolean isValidBST2(TreeNode root) {
@@ -75,5 +74,22 @@ public class ValidBST {
         return help(root.left, min, root.val) && help(root.right, root.val, max);
     }
 
-
+    public boolean isValidBST3(TreeNode root) {
+        TreeNode curr = root;
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode prev = null;
+        while (!stack.isEmpty() || curr != null) {
+            while (curr != null) {
+                stack.push(curr);
+                curr = curr.left;
+            }
+            TreeNode tmp = stack.pop();
+            if (prev != null && prev.val >= tmp.val) {
+                return false;
+            }
+            prev = tmp;
+            curr = tmp.right;
+        }
+        return true;
+    }
 }

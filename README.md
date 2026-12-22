@@ -114,6 +114,8 @@
 
 * [3446. 按对角线进行矩阵排序](src/top/xiaotian/algorithms/array/SortMatrixByDiagonals.java)
 
+* [48. 旋转图像](src/top/xiaotian/algorithms/array/RotateImage.java)
+
 * [56. 合并区间](src/top/xiaotian/algorithms/array/MergeIntervals.java)
 
 
@@ -126,7 +128,9 @@
 
 * [25. K 个一组翻转链表](src/top/xiaotian/algorithms/linkedList/ReverseKGroup.java)
 
-* [19. 删除链表的倒数第 N 个结点](src/top/xiaotian/algorithms/linkedList/RemoveNthFromEnd.java)
+* [2. 两数相加](src/top/xiaotian/algorithms/linkedList/AddTwoNumbers.java)
+
+* [21. 合并两个有序链表](src/top/xiaotian/algorithms/linkedList/MergeSortList.java)
 
 
 #### 栈
@@ -153,11 +157,17 @@
 
 * [295. 数据流的中位数](src/top/xiaotian/algorithms/queue/priority_queue/MedianFinder.java)
 
+* [23. 合并K个升序链表](src/top/xiaotian/algorithms/queue/priority_queue/MergeKLists.java)
+
 ##### 单调队列
 * [239. 滑动窗口最大值](src/top/xiaotian/algorithms/queue/monotone_queue/MaxSlidingWindow.java)
 
 
 #### 树
+* [94. 二叉树的中序遍历](src/top/xiaotian/algorithms/tree/InorderTraversal.java)
+
+* [102. 二叉树的层序遍历](src/top/xiaotian/algorithms/tree/LevelOrderTraversal.java)
+
 * [199. 二叉树的右视图](src/top/xiaotian/algorithms/tree/RightSideView.java)
 
 * [637. 二叉树的层平均值](src/top/xiaotian/algorithms/tree/AverageOfLevels.java)
@@ -179,8 +189,6 @@
 * [297. 二叉树的序列化与反序列化](src/top/xiaotian/algorithms/tree/SerialDeserialBinaryTree.java)
 
 * [543. 二叉树的直径](src/top/xiaotian/algorithms/tree/DiameterOfBinaryTree.java)
-
-* [617. 合并二叉树](src/top/xiaotian/algorithms/tree/MergeTrees.java)
 
 * [116. 填充每个节点的下一个右侧节点指针/117. 填充每个节点的下一个右侧节点指针 II](src/top/xiaotian/algorithms/tree/Connect.java)
 
@@ -208,6 +216,9 @@
 
 * [654. 最大二叉树](src/top/xiaotian/algorithms/tree/MaximumBinaryTree.java)
 
+* [114. 二叉树展开为链表](src/top/xiaotian/algorithms/tree/Flatten.java)
+
+#### 二叉搜索树
 * [98. 验证二叉搜索树](src/top/xiaotian/algorithms/tree/binary_search_tree/ValidBST.java)
 
 * [501. 二叉搜索树中的众数](src/top/xiaotian/algorithms/tree/binary_search_tree/FindMode.java)
@@ -222,7 +233,7 @@
 
 * [108. 将有序数组转换为二叉搜索树](src/top/xiaotian/algorithms/tree/binary_search_tree/SortedArrayToBST.java)
 
-* [538. 把二叉搜索树转换为累加树](src/top/xiaotian/algorithms/tree/binary_search_tree/ConvertBST.java)
+* [538(1038). 把二叉搜索树转换为累加树](src/top/xiaotian/algorithms/tree/binary_search_tree/ConvertBST.java)
 
 #### 动态规划
 * [509. 斐波那契数](src/top/xiaotian/algorithms/dp/FibonacciNumber.java)
@@ -275,6 +286,8 @@
 * [647. 回文子串](src/top/xiaotian/algorithms/dp/interval/PalindromicSubstrings.java)
 
 * [516. 最长回文子序列](src/top/xiaotian/algorithms/dp/interval/LongestPalindromicSubsequence.java)
+
+* [5. 最长回文子串](src/top/xiaotian/algorithms/dp/interval/LongestPalindrome.java)
 
 ##### 打家劫舍问题
 * [198. 打家劫舍](src/top/xiaotian/algorithms/dp/house_robber/HouseRobber.java)
@@ -371,6 +384,10 @@
 
 * [151. 反转字符串中的单词](src/top/xiaotian/algorithms/twoPointer/collisionPointer/ReverseWords.java)
 
+* [31. 下一个排列](src/top/xiaotian/algorithms/twoPointer/collisionPointer/NextPermutation.java)
+
+* [581. 最短无序连续子数组](src/top/xiaotian/algorithms/twoPointer/collisionPointer/UnsortedSubarray.java)
+
 * [977. 有序数组的平方](src/top/xiaotian/algorithms/twoPointer/collisionPointer/SortedSquares.java)
 
 * [160. 相交链表](src/top/xiaotian/algorithms/twoPointer/collisionPointer/IntersectionNode.java)
@@ -378,6 +395,8 @@
 * [15. 三数之和](src/top/xiaotian/algorithms/twoPointer/collisionPointer/ThreeSum.java)
 
 * [18. 四数之和](src/top/xiaotian/algorithms/twoPointer/collisionPointer/FourSum.java)
+
+* [11. 盛最多水的容器](src/top/xiaotian/algorithms/twoPointer/collisionPointer/MaxArea.java)
 
 ##### 快慢指针
 * [234. 回文链表](src/top/xiaotian/algorithms/twoPointer/fastSlowPointer/Palindrome4LinkedNode.java)
@@ -409,8 +428,6 @@
 
 
 #### 查找表法
-* [560. 和为 K 的子数组](src/top/xiaotian/algorithms/map/SubarraySum.java)
-
 * [242. 有效的字母异位词](src/top/xiaotian/algorithms/map/ValidAnagram.java)
 
 * [383. 赎金信](src/top/xiaotian/algorithms/map/RansomNote.java)
@@ -436,17 +453,22 @@
 #### 前缀和
 * [437. 路径总和 III](src/top/xiaotian/algorithms/prefixSum/PathSumIII.java)
 
+* [560. 和为 K 的子数组](src/top/xiaotian/algorithms/prefixSum/SubarraySum.java)
+
 
 #### 二分法
 * [704. 二分查找](src/top/xiaotian/algorithms/binarySearch/BinarySearch.java)
 
-* [35. 搜索插入位置](src/top/xiaotian/algorithms/binarySearch/SearchInsert.java)
-
 * [34. 在排序数组中查找元素的第一个和最后一个位置](src/top/xiaotian/algorithms/binarySearch/FindFirstAndLastPositionOfElementInSortedArray.java)
+
+* [35. 搜索插入位置](src/top/xiaotian/algorithms/binarySearch/SearchInsert.java)
 
 * [240. 搜索二维矩阵 II](src/top/xiaotian/algorithms/binarySearch/NumberIn2DArray.java)
 
 * [287. 寻找重复数](src/top/xiaotian/algorithms/binarySearch/FindDuplicate.java)
+
+#### 旋转排序数组
+* [33. 搜索旋转排序数组](src/top/xiaotian/algorithms/binarySearch/rotatedSortedArray/RotatedSortedArrayI.java)
 
 #### 二分法在非数组中的变种
 * [69. x 的平方根](src/top/xiaotian/algorithms/binarySearch/MySqrt.java)
@@ -456,6 +478,8 @@
 
 #### 排序算法
 * [215. 数组中的第K个最大元素](src/top/xiaotian/algorithms/sort/practice/FindNth.java)
+
+* [75. 颜色分类](src/top/xiaotian/algorithms/sort/practice/SortColors.java)
 
 
 #### DFS深度优先遍历
