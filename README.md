@@ -118,6 +118,8 @@
 
 * [56. 合并区间](src/top/xiaotian/algorithms/array/MergeIntervals.java)
 
+* [794. 有效的井字游戏](src/top/xiaotian/algorithms/array/ValidTicTacToe.java)
+
 
 #### 链表
 * [206. 反转链表](src/top/xiaotian/algorithms/linkedList/ReverseList.java)
