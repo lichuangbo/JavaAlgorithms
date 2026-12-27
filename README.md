@@ -190,8 +190,6 @@
 
 * [297. 二叉树的序列化与反序列化](src/top/xiaotian/algorithms/tree/SerialDeserialBinaryTree.java)
 
-* [543. 二叉树的直径](src/top/xiaotian/algorithms/tree/DiameterOfBinaryTree.java)
-
 * [116. 填充每个节点的下一个右侧节点指针/117. 填充每个节点的下一个右侧节点指针 II](src/top/xiaotian/algorithms/tree/Connect.java)
 
 * [101. 对称二叉树](src/top/xiaotian/algorithms/tree/SymmetricTree.java)
@@ -492,6 +490,8 @@
 
 #### DFS深度优先遍历
 * [200. 岛屿数量](src/top/xiaotian/algorithms/dfs/LandNum.java)
+
+* [543. 二叉树的直径](src/top/xiaotian/algorithms/dfs/DiameterOfBinaryTree.java)
 
 
 #### BFS广度优先遍历
