@@ -4,6 +4,7 @@ import top.xiaotian.util.TreeNode;
 
 /**
  * 538. 把二叉搜索树转换为累加树
+ * 1038. 从二叉搜索树到更大和树
  * 给出二叉 搜索 树的根节点，该树的节点值各不相同，请你将其转换为累加树（Greater Sum Tree），使每个节点 node 的新值等于原树中大于或等于 node.val 的值之和。
  *
  * 提醒一下，二叉搜索树满足下列约束条件：
@@ -44,25 +45,26 @@ import top.xiaotian.util.TreeNode;
  */
 public class ConvertBST {
 
-  private TreeNode prev;
+    private TreeNode prev;
 
-  /**
-   * 反向中序遍历
-   * 时间O(n)
-   * 空间O(nlogn),递归树高度
-   */
-  public TreeNode convertBST(TreeNode root) {
-    if (root == null) {
-      return null;
-    }
+    /**
+     * 二叉搜索树是一个有序结构，按照题目中累计树的定义来看，要从最大值节点开始反向构建
+     * 反向中序遍历
+     * 时间   O(n)
+     * 空间   O(nlogn),递归树高度
+     */
+    public TreeNode convertBST(TreeNode root) {
+        if (root == null) {
+            return null;
+        }
 
-    // 右 中 左
-    convertBST(root.right);
-    if (prev != null) {
-      root.val += prev.val;
+        // 右 中 左
+        convertBST(root.right);
+        if (prev != null) {
+            root.val += prev.val;
+        }
+        prev = root;
+        convertBST(root.left);
+        return root;
     }
-    prev = root;
-    convertBST(root.left);
-    return root;
-  }
 }
