@@ -25,32 +25,32 @@ import java.util.List;
  */
 public class CombinationSum {
 
+    /**
+     * 回溯法
+     * 递归深度决定指数的大小（次方数），每层分支数决定指数的底数
+     * 时间   O(n^(T/m))，每层递归最多有 n 个分支，n是candidates数组长度
+     * 空间   O(t/m), 递归深度最大为 T / m（每次至少减少 m）,m是candidates数组最小值，计算最差时间复杂度
+     */
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
         List<List<Integer>> resList = new ArrayList<>();
-        help(candidates, target, 0, 0, resList, new LinkedList<>());
+        help(candidates, target, resList, 0, new LinkedList<>());
         return resList;
     }
 
-    private void help(int[] candidates, int target, int index, int sum, List<List<Integer>> resList, LinkedList<Integer> currList) {
-        // 递归入口剪枝: 检查当前递归层的初始状态（即上一层选择后的 sum）是否已经无效。如果无效，则立即返回
-        if (sum > target) {
-            return;
-        }
-        if (sum == target) {
+    private void help(int[] candidates, int target, List<List<Integer>> resList, int index, LinkedList<Integer> currList) {
+        if (target == 0) {
             resList.add(new ArrayList<>(currList));
             return;
         }
 
         for (int i = index; i < candidates.length; i++) {
             // 循环内提前判断: 提前判断选择这个数字后的状态是否已经无效。如果无效，则根本不选择它，直接跳过本次循环，尝试下一个数字
-            if (sum + candidates[i] > target) {
+            if (candidates[i] > target) {
                 continue;
             }
             currList.add(candidates[i]);
-            sum += candidates[i];
-            help(candidates, target, i, sum, resList, currList);
+            help(candidates, target - candidates[i], resList, i, currList);
             currList.removeLast();
-            sum -= candidates[i];
         }
     }
 }
