@@ -120,6 +120,7 @@
 
 * [794. 有效的井字游戏](src/top/xiaotian/algorithms/array/ValidTicTacToe.java)
 
+* [31. 下一个排列](src/top/xiaotian/algorithms/array/NextPermutation.java)
 
 #### 链表
 * [206. 反转链表](src/top/xiaotian/algorithms/linkedList/ReverseList.java)
@@ -383,8 +384,6 @@
 * [541. 反转字符串 II](src/top/xiaotian/algorithms/twoPointer/collisionPointer/ReverseStr.java)
 
 * [151. 反转字符串中的单词](src/top/xiaotian/algorithms/twoPointer/collisionPointer/ReverseWords.java)
-
-* [31. 下一个排列](src/top/xiaotian/algorithms/twoPointer/collisionPointer/NextPermutation.java)
 
 * [581. 最短无序连续子数组](src/top/xiaotian/algorithms/twoPointer/collisionPointer/UnsortedSubarray.java)
 
